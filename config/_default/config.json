@@ -95,7 +95,7 @@
 	"uglyURLs": false,
 	"build": {
 		"cacheBusters": [
-			{ "source": "(postcss|tailwind)\\.config\\.cjs", "target": "css" },
+			{ "source": "assets/css/.*", "target": "css" },
 			{ "source": "(layouts|content)/.*", "target": "css" }
 		]
 	},

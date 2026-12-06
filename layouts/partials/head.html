@@ -34,8 +34,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link rel="stylesheet" href="https://cloud.typography.com/655458/7656792/css/fonts.css">
 {{- if hugo.IsServer -}}
-  {{/* Local dev: Hugo compiles Tailwind via PostCSS and live-reloads. Needs Node + npm install. */}}
-  {{- $css := resources.Get "css/styles.css" | css.PostCSS | resources.Copy "css/styles.dev.css" -}}
+  {{/* Local dev: Hugo compiles Tailwind and live-reloads. Needs Node + npm install. */}}
+  {{- $css := resources.Get "css/styles.css" | css.TailwindCSS | resources.Copy "css/styles.dev.css" -}}
   <link href="{{ $css.RelPermalink }}" rel="stylesheet">
 {{- else -}}
   {{/* Production (micro.blog): use the committed build from `npm run build` */}}

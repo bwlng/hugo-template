@@ -1,11 +1,11 @@
 {{ $content := partial "get-content-without-summary" . }}
-{{ $content = partial "content-with-optimized-images" (dict "content" $content "class" "w-full h-auto max-w-full rounded shadow") }}
+{{ $content = partial "content-with-optimized-images" (dict "content" $content "class" "w-full h-auto max-w-full rounded-sm shadow-sm") }}
 {{ $postType := partial "get-type" . }}
 {{ if eq $postType "photo" }}
     {{ $content = partial "format-photo-content" (dict "content" $content) }}
 {{ end }}
 <article class="h-entry post py-12 sm:py-20">
-  <div class="container mx-auto max-w-screen-sm px-4">
+  <div class="container mx-auto max-w-(--breakpoint-sm) px-4">
     {{ if eq .Type "reply" }}
         {{ partial "reply-badge" . }}
     {{ end }}

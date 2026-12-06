@@ -1,14 +1,60 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@source '../../content/**/*.{html,md}';
+
+@theme {
+  --font-sans: Gotham A, Gotham B, ui-sans-serif, system-ui;
+
+  --color-purple-100: #f5f1fd;
+  --color-purple-150: #f5eff8;
+  --color-purple-175: #ebdff0;
+  --color-purple-200: #ccafd9;
+  --color-purple-300: #b58bc9;
+  --color-purple-400: #746296;
+  --color-purple-500: #604c8d;
+  --color-purple-600: #453374;
+  --color-purple-700: #363151;
+  --color-purple-800: #23193a;
+  --color-purple-900: #28253d;
+
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
 ::selection {
     color: #fff;
-    background-color: theme('colors.purple.400');
+    background-color: var(--color-purple-400);
 }
 .prose {
-  line-height: theme('lineHeight.normal');
+  line-height: var(--leading-normal);
   > * + * {
-    margin-top: theme('spacing.4');
+    margin-top: --spacing(4);
   }
   > h1,
   > h2,
@@ -28,29 +74,29 @@
     font-size: 0.666em;
   }
   > h1 {
-    font-size: theme('fontSize.3xl');
-    line-height: theme('lineHeight.tight');
+    font-size: var(--text-3xl);
+    line-height: var(--leading-tight);
   }
   > * + h1 {
-    margin-top: theme('spacing.8');
+    margin-top: --spacing(8);
   }
   > h2 {
-    font-size: theme('fontSize.3xl');
-    line-height: theme('lineHeight.tight');
+    font-size: var(--text-3xl);
+    line-height: var(--leading-tight);
   }
   > * + h2 {
-    margin-top: theme('spacing.10');
+    margin-top: --spacing(10);
   }
   > h3 {
-    font-size: theme('fontSize.2xl');
-    line-height: theme('lineHeight.tight');
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
   }
   > * + h3 {
-    margin-top: theme('spacing.6');
+    margin-top: --spacing(6);
   }
   > h4 {
-    font-size: theme('fontSize.xl');
-    line-height: theme('lineHeight.tight');
+    font-size: var(--text-xl);
+    line-height: var(--leading-tight);
   }
   > ol,
   > ul,
@@ -60,7 +106,7 @@
   > ul ol,
   > .footnotes ol {
     list-style-position: outside;
-    margin-left: theme('spacing.6');
+    margin-left: --spacing(6);
   }
   > ol,
   > ol ol,
@@ -76,18 +122,18 @@
   > ol li::marker,
   > ul li::marker,
   > .footnotes ol li::marker {
-    color: theme('colors.purple.500');
+    color: var(--color-purple-500);
   }
   > ul,
   > ol,
   > .footnotes ol {
     li {
       * + * {
-        margin-top: theme('spacing[1.5]');
+        margin-top: --spacing(1.5);
       }
     }
     > * + * {
-      margin-top: theme('spacing.2');
+      margin-top: --spacing(2);
     }
   }
   > dt {
@@ -98,21 +144,21 @@
   }
   > hr,
   > .footnotes hr {
-    margin-top: theme('spacing.12');
-    margin-bottom: theme('spacing.12');
+    margin-top: --spacing(12);
+    margin-bottom: --spacing(12);
     box-sizing: content-box;
     height: 0;
     overflow: visible;
     text-align: inherit;
     border: 0;
-    border-top: 1px solid theme('colors.gray.200');
+    border-top: 1px solid var(--color-gray-200);
   }
   > .footnotes hr {
-    margin-top: theme('spacing.4');
-    margin-bottom: theme('spacing.4');
+    margin-top: --spacing(4);
+    margin-bottom: --spacing(4);
   }
   > .footnotes .footnote-backref {
-    color: theme('colors.gray.500');
+    color: var(--color-gray-500);
   }
   > address,
   > blockquote {
@@ -120,11 +166,11 @@
   }
   > blockquote {
     color: rgba(0, 0, 0, 0.5);
-    border-left: 2px solid theme('colors.gray.200');
-    padding-left: theme('spacing.4');
+    border-left: 2px solid var(--color-gray-200);
+    padding-left: --spacing(4);
   }
   > blockquote * + * {
-    margin-top: theme('spacing.4')
+    margin-top: --spacing(4)
   }
   > blockquote footer {
     margin-top: 10px;
@@ -132,43 +178,43 @@
   }
   > pre,
   > .highlight > pre {
-    font-size: theme('fontSize.sm');
-    font-family: theme('fontFamily.mono');
-    line-height: theme('lineHeight.normal');
-    color: theme('colors.gray.100');
-    padding: theme('spacing.4');
+    font-size: var(--text-sm);
+    font-family: var(--font-mono);
+    line-height: var(--leading-normal);
+    color: var(--color-gray-100);
+    padding: --spacing(4);
     tab-size: 4;
     overflow: auto;
-    border-radius: theme('borderRadius.DEFAULT');
-    background-color: theme('colors.gray.800');
+    border-radius: var(--radius);
+    background-color: var(--color-gray-800);
   }
   > * code:not(pre code) {
     font-size: 0.875em;
-    background-color: theme('colors.gray.200');
+    background-color: var(--color-gray-200);
     padding: .125em;
-    border-radius: theme('borderRadius.DEFAULT');
+    border-radius: var(--radius);
   }
   > figure {
     figcaption {
-      color: theme('colors.gray.500')
+      color: var(--color-gray-500)
     }
     * + figcaption {
-      margin-top: theme('spacing.2');
+      margin-top: --spacing(2);
     }
   }
   > table {
-    font-size: theme('fontSize.sm');
+    font-size: var(--text-sm);
     width: 100%;
     table-layout: auto;
     text-align: left;
     thead {
       border-bottom-width: 1px;
-      border-bottom-color: theme('colors.gray.200');
+      border-bottom-color: var(--color-gray-200);
     }
     thead th {
-      padding-right: theme('spacing.2');
-      padding-bottom: theme('spacing.2');
-      padding-left: theme('spacing.2');
+      padding-right: --spacing(2);
+      padding-bottom: --spacing(2);
+      padding-left: --spacing(2);
       font-weight: 600;
       vertical-align: bottom;
     }
@@ -180,10 +226,10 @@
     }
     tbody td,
     tfoot td {
-      padding-top: theme('spacing.2');
-      padding-right: theme('spacing.2');
-      padding-bottom: theme('spacing.2');
-      padding-left: theme('spacing.2');
+      padding-top: --spacing(2);
+      padding-right: --spacing(2);
+      padding-bottom: --spacing(2);
+      padding-left: --spacing(2);
     }
     tbody td:first-child,
     tfoot td:first-child {
@@ -198,31 +244,31 @@
     }
     tbody tr {
       border-bottom-width: 1px;
-      border-bottom-color: theme('colors.gray.200');
+      border-bottom-color: var(--color-gray-200);
     }
     tbody tr:last-child {
       border-bottom-width: 0;
     }
     tfoot {
       border-top-width: 1px;
-      border-top-color: theme('colors.gray.200');
+      border-top-color: var(--color-gray-200);
     }
     tfoot td {
       vertical-align: top;
     }
   }
   a:not([class]), a.mention {
-    color: theme('colors.purple.400');
+    color: var(--color-purple-400);
     text-decoration: underline;
-    transition-property: theme('transitionProperty.colors');
-    transition-duration: theme('transitionDuration.150');
-    transition-timing-function: theme('transitionTimingFunction.DEFAULT');
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
+    transition-duration: 150ms;
+    transition-timing-function: var(--default-transition-timing-function);
     &:hover {
-      color: theme('colors.purple.500');
-      background-color: theme('colors.purple.100');
+      color: var(--color-purple-500);
+      background-color: var(--color-purple-100);
     }
   }
   > .footnotes {
-    font-size: theme('fontSize.sm');
+    font-size: var(--text-sm);
   }
 }

@@ -2,28 +2,22 @@
 
 ## Setup
 
-Requires Hugo extended **v0.158.0** or newer.
+Requires Hugo extended **v0.158.0** or newer and Node.js **20 or newer** (Tailwind CSS v4).
 
-Run `npm install` to install dev dependencies
+Run `npm install` to install dev dependencies.
 
 ## Local development
 
-Start the dev server:
-
 ```bash
-docker run --rm -it   -v $(pwd):/src   -p 1313:1313   hugomods/hugo:exts-0.158.0   serve
+hugo serve
 ```
 
-Compile Tailwind styles as files are changed:
-
-```bash
-node npx tailwindcss -i ./assets/css/styles.css -o ./static/css/styles.css --watch
-```
+Hugo compiles Tailwind itself (`css.TailwindCSS`) and rebuilds when layouts, content or `assets/css/` change. No separate watcher is needed. Hugo must be able to find Node 20+ on your `PATH`.
 
 ## Build for production
 
-Compile CSS:
+Compile and minify the CSS that production uses, then commit `static/css/styles.css`:
 
 ```bash
-node npx tailwindcss  -i ./assets/css/styles.css  -o ./static/css/styles.css --minify
+npm run build
 ```

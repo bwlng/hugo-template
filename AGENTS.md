@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this repo (Claude Code, Codex, Cursor, 
 
 ## Project
 
-A Hugo theme/site (Hugo 0.158 extended) for bwlng.com, deployed through micro.blog. Styling is Tailwind CSS 3 compiled with PostCSS.
+A Hugo theme/site (Hugo 0.158 extended) for bwlng.com, deployed through micro.blog. Styling is Tailwind CSS v4, configured in CSS (no `tailwind.config` or PostCSS config).
 
 ## Local development
 
@@ -13,8 +13,8 @@ hugo serve
 ```
 
 - Serves at `http://localhost:1313/`. It uses the `development` environment, so no flags are needed.
-- Under `hugo serve`, CSS is compiled by Hugo (`css.PostCSS`) from `assets/css/styles.css`. No separate watcher is needed.
-- Requires Node and `npm install`.
+- Under `hugo serve`, CSS is compiled by Hugo (`css.TailwindCSS`) from `assets/css/styles.css`. No separate watcher is needed.
+- Requires Node 20+ on `PATH` (Tailwind v4) and `npm install`.
 
 ## Config
 
@@ -24,8 +24,11 @@ hugo serve
 
 ## CSS
 
-- Source: `assets/css/styles.css`. Compiled prod CSS: `static/css/styles.css`, which is committed because prod is not assumed to run Node/PostCSS.
+- Source: `assets/css/styles.css`. Theme tokens (colors, fonts) live in its `@theme` block; content sources are detected automatically, plus an explicit `@source` for `content/` (which is gitignored).
+- Tailwind v4 handles nesting, vendor prefixes and minification itself, so there is no PostCSS, autoprefixer, cssnano or `postcss-nesting`. Don't re-add them.
+- Compiled prod CSS: `static/css/styles.css`, which is committed because prod (micro.blog) is not assumed to run Node.
 - Run `npm run build` (minified) and commit the result as its own `chore: build styles` commit whenever CSS-affecting source changes. Don't commit watcher output.
+- Use v4 utility names (`rounded-sm`, `shadow-sm`, `grow`, `shrink-0`, `outline-hidden`, `max-w-(--breakpoint-sm)`).
 
 ## Images
 
