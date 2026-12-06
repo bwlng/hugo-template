@@ -1,5 +1,3 @@
 {
-	"baseURL": "http://localhost:1313/",
-	"defaultContentLanguage": "en",
-	"languageCode": "en"
+	"baseURL": "http://localhost:1313/"
 }

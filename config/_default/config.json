@@ -1,14 +1,5 @@
 {
 	"title": "[TITLE]",
-	"author": {
-		"name": "[FULL_NAME]",
-		"avatar": "[AVATAR_URL]",
-		"username": "[USERNAME]",
-		"activitypub": {
-			"username": "[ACTIVITYPUB_USERNAME]",
-			"url": "[ACTIVITYPUB_ACTOR]"
-		}
-	},
 	"baseURL": "[SCHEME]://[HOSTNAME]/",
 	"mediaTypes": {
 		"application/json": {
@@ -18,7 +9,7 @@
 		},
 		"text/debug": {
 			"suffixes": [
-				"html"
+				"debug.html"
 			]
 		}
 	},
@@ -41,25 +32,11 @@
 			"isPlainText": true,
 			"notAlternative": true
 		},
-		"ArchiveHTML": {
-			"mediaType": "text/html",
-			"path": "archive",
-			"baseName": "index",
-			"isHTML": true,
-			"notAlternative": true
-		},
 		"ArchiveJSON": {
 			"mediaType": "application/json",
 			"path": "archive",
 			"baseName": "index",
 			"isPlainText": true,
-			"notAlternative": true
-		},
-		"PhotosHTML": {
-			"mediaType": "text/html",
-			"path": "photos",
-			"baseName": "index",
-			"isHTML": true,
 			"notAlternative": true
 		},
 		"PhotosJSON": {
@@ -94,7 +71,8 @@
 			"PodcastJSON"
 		],
 		"page": [
-			"HTML"
+			"HTML",
+			"DEBUG"
 		],
 		"section": [
 			"HTML"
@@ -115,8 +93,11 @@
 	},
 	"rssLimit": 25,
 	"uglyURLs": false,
-	"blackfriday": {
-		"fractions": false
+	"build": {
+		"cacheBusters": [
+			{ "source": "assets/css/.*", "target": "css" },
+			{ "source": "(layouts|content)/.*", "target": "css" }
+		]
 	},
 	"markup": {
 		"goldmark": {
@@ -127,21 +108,9 @@
 	},
 	"enableRobotsTXT": true,
 	"languageCode": "[LANGUAGE]",
-	"defaultContentLanguage": "[LANGUAGE]",
-	"paginate": 25,
-	"pluralizeListTitles": false,
 	"params": {
-		"author": {
-			"name": "[FULL_NAME]",
-			"avatar": "[AVATAR_URL]",
-			"username": "[USERNAME]",
-			"activitypub": {
-				"username": "[ACTIVITYPUB_USERNAME]",
-				"url": "[ACTIVITYPUB_ACTOR]"
-			}
-		},
 		"description": "Follow <a href=\"https://micro.blog/[USERNAME]\">@[USERNAME] on Micro.blog</a>.",
-		"about_me": "[ITUNES_DESCRIPTION]",
+		"form_action_url": "https://example.com",
 		"itunes_description": "[ITUNES_DESCRIPTION]",
 		"itunes_category": "[ITUNES_CATEGORY]",
 		"itunes_subcategory": "[ITUNES_SUBCATEGORY]",
@@ -159,36 +128,13 @@
 		"plugins_css": [],
 		"plugins_js": [],
 		"plugins_html": [],
-		"feeds": {
-			"bookmarks_json": "[FEEDS_BOOKMARKS_JSON]"
-		},
-		"form_action_url": "https://example.com"
+		"author": {
+			"name": "[FULL_NAME]",
+			"avatar": "https://micro.blog/[USERNAME]/avatar.jpg",
+			"username": "[USERNAME]"
+		}
 	},
 	"pagination": {
 		"pagerSize": 12
-	},
-	"build": {
-		"cacheBusters": [
-			{
-				"source": "assets/css/.*",
-				"target": "css"
-			},
-			{
-				"source": "(layouts|content)/.*",
-				"target": "css"
-			}
-		]
-	},
-	"cascade": [
-		{
-			"_target": {
-				"kind": "page",
-				"path": "/20??/**"
-			},
-			"outputs": [
-				"HTML",
-				"DEBUG"
-			]
-		}
-	]
+	}
 }
