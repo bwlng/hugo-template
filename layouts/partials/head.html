@@ -1,8 +1,13 @@
 {{- $site_title := .Site.Title -}}
-{{- $versioning_string := .Site.Params.versioning_string -}}
-{{ if eq hugo.Environment "development" }}
-  {{- $versioning_string = now.Format "20060102150405" }}
-{{ end }}
+{{/* Cache-busting strings: the versioning_string site param wins if set; in development use the build time; otherwise use a hash of each file's content so URLs only change when the file does. */}}
+{{- $css_version := .Site.Params.versioning_string -}}
+{{- $js_version := .Site.Params.versioning_string -}}
+{{- if eq hugo.Environment "development" -}}
+  {{- $css_version = now.Format "20060102150405" -}}
+  {{- $js_version = $css_version -}}
+{{- else if not $css_version -}}
+  {{- $css_version = substr (readFile "static/css/styles.css" | md5) 0 8 -}}
+{{- end -}}
 {{- $site_description := "" -}}
 {{- $is404 := eq .RelPermalink "/404.html" -}}
 {{ with .Site.GetPage "/about" -}}
@@ -39,7 +44,7 @@
   <link href="{{ $css.RelPermalink }}" rel="stylesheet">
 {{- else -}}
   {{/* Production (micro.blog): use the committed build from `npm run build` */}}
-  <link href="{{ "css/styles.css" | relURL }}?{{ $versioning_string }}" rel="stylesheet">
+  <link href="{{ "css/styles.css" | relURL }}?{{ $css_version }}" rel="stylesheet">
 {{- end }}
 {{/* IndieWeb */}}
 <link rel="authorization_endpoint" href="https://micro.blog/indieauth/auth">
@@ -85,7 +90,8 @@
     (resources.Get "js/masthead-menu.js")
     (resources.Get "js/video.js")
 ) | resources.Concat "js/bundle.js" | js.Build }}
-<script type="text/javascript" src="{{ $js.Permalink }}?{{ $versioning_string }}" defer></script>
+{{- if not $js_version }}{{ $js_version = substr ($js.Content | md5) 0 8 }}{{ end }}
+<script type="text/javascript" src="{{ $js.Permalink }}?{{ $js_version }}" defer></script>
 {{ with .Site.Params.google_analytics_id }}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
 <script>
