@@ -18,7 +18,7 @@ hugo serve
 
 ## Config
 
-- `config.json` in the repo root is micro.blog's default config (with its `[PLACEHOLDER]` values) plus the theme's overrides: `outputs.home`, `pagination.pagerSize`, `build.cacheBusters`, and `params.form_action_url`. Keep it that way: add only what differs from micro.blog's defaults.
+- `config.json` in the repo root is micro.blog's default config (with its `[PLACEHOLDER]` values) plus the theme's overrides: `outputs.home`, `outputs.page` (adds the `DEBUG` format), `pagination.pagerSize`, `build.cacheBusters`, and `params.form_action_url`. Keep it that way: add only what differs from micro.blog's defaults.
 - Keep the `[SCHEME]://[HOSTNAME]/` and other `[PLACEHOLDER]` values. micro.blog fills them in at deploy time. Never replace them with real values, and never delete `baseURL` to make local runs work.
 - `config/development/config.json` overrides `baseURL` and the language settings for local runs. Hugo merges it over the root file and loads it automatically under `hugo serve`. The `[LANGUAGE]` placeholder is not a valid language name locally, which is why it is overridden there.
 - Don't put a second copy of the config in `config/_default/`: micro.blog may not substitute placeholders in files under `config/`.

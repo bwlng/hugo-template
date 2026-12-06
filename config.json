@@ -15,9 +15,20 @@
 			"suffixes": [
 				"json"
 			]
+		},
+		"text/debug": {
+			"suffixes": [
+				"debug.html"
+			]
 		}
 	},
 	"outputFormats": {
+		"DEBUG": {
+			"name": "DEBUG",
+			"mediaType": "text/debug",
+			"path": "debug",
+			"isHTML": true
+		},
 		"RSS": {
 			"baseName": "feed"
 		},
@@ -83,7 +94,8 @@
 			"PodcastJSON"
 		],
 		"page": [
-			"HTML"
+			"HTML",
+			"DEBUG"
 		],
 		"section": [
 			"HTML"
