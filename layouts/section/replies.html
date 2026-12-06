@@ -1,1 +1,5 @@
-{{ .Render "section" }}
+{{/* Replies listing. Rendered directly, since `.Render "section"` no longer resolves to _default/section.html in newer Hugo and left /replies/ empty. */}}
+{{ define "main" }}
+    {{ $list := where .Pages.ByDate.Reverse "Type" "reply" }}
+    {{ partial "post-type-listing" (dict "context" . "list" $list) }}
+{{ end }}
