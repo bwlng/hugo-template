@@ -24,7 +24,7 @@
 {{ range $links }}
     {{ $currentPage = cond (eq .isActive true) . $currentPage }}
 {{ end }}
-<div class="bg-purple-700 text-white shadow">
+<div class="bg-purple-700 text-white shadow-sm">
   <div class="relative flex">
     <div class="absolute left-0 top-0 z-10 h-full">
       <a
@@ -35,7 +35,7 @@
     <nav class="mx-auto py-2 md:py-0">
       <div class="flex h-full items-center justify-center px-4 md:px-0" data-masthead-menu>
         <button
-          class="peer flex flex-nowrap items-center rounded bg-purple-900 py-1.5 pl-[0.625rem] pr-1 text-xs font-semibold leading-snug md:hidden"
+          class="peer flex flex-nowrap items-center rounded-sm bg-purple-900 py-1.5 pl-2.5 pr-1 text-xs font-semibold leading-snug md:hidden"
           data-masthead-menu-toggle
         >
           {{ $currentPage.name }} {{ partial "icon" (dict "icon" "chevron-down" "class" "w-4") }}
@@ -75,7 +75,7 @@
             class="text-white transition-colors duration-300 hover:text-purple-200"
         >
             {{ partial "studiosaurus-mark" (dict
-                "class" "h-8 fill-current [margin-right:-7px] md:h-10 md:[margin-right:-11px]"
+                "class" "h-8 fill-current mr-[-7px] md:h-10 md:mr-[-11px]"
             ) }}
         </a>
       </div>

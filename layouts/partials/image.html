@@ -5,6 +5,7 @@
 {{ $height := .height }}
 {{ $alt := .alt }}
 {{ $resolutions := slice 160 320 640 1280 }}
+{{ if hasPrefix $src "uploads/" }}{{ $src = printf "https://cdn.uploads.micro.blog/50/%s" (strings.TrimPrefix "uploads/" $src) }}{{ end }}
 {{ $srcset := slice }}
 {{ range $resolutions }}
   {{ $srcset = $srcset | append ((printf `https://cdn.micro.blog/photos/%dx/%s %dw` . ($src | urlquery) .) | safeURL) }}

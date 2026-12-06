@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ $image := index .Params.photos_with_metadata 0 }}
 <article class="h-entry post py-12 sm:py-20">
-    <div class="container mx-auto max-w-screen-sm px-4 md:max-w-screen-md">
+    <div class="container mx-auto max-w-(--breakpoint-sm) px-4 md:max-w-(--breakpoint-md)">
         <div class="sm:flex sm:flex-row">
             <div class="sm:pr-12">
                 <h1 class="text-lg font-extrabold leading-tight sm:mt-12 sm:text-2xl">
@@ -20,7 +20,7 @@
                     {{ partial "get-content-without-summary" . }}
                 </div>
             </div>
-            <div class="hidden w-44 flex-shrink-0 sm:block">
+            <div class="hidden w-44 shrink-0 sm:block">
                 {{ partial "image" (dict
                     "src" $image.url
                     "sizes" "(min-width: 640px) 176"

@@ -11,6 +11,7 @@
     {{ $content = (replaceRE $match (printf `<video data-video playsinline muted loop preload="metadata" width="%s" height="%s" class="%s" poster="%s"><source src="%s" /></video>` $width $height $class $poster $src) $content) | safeHTML }}
   {{ else }}
     {{ $alt := replaceRE `alt=|"` "" (index (findRE `alt=\"([^\"]+)\"` $match 1) 0)  }}
+    {{ if hasPrefix $src "uploads/" }}{{ $src = printf "https://cdn.uploads.micro.blog/50/%s" (strings.TrimPrefix "uploads/" $src) }}{{ end }}
     {{ $sizes := slice 160 320 640 1280 }}
     {{ $srcset := slice }}
     {{ range $sizes }}
