@@ -18,7 +18,7 @@
 		},
 		"text/debug": {
 			"suffixes": [
-				"debug.html"
+				"html"
 			]
 		}
 	},
@@ -94,8 +94,7 @@
 			"PodcastJSON"
 		],
 		"page": [
-			"HTML",
-			"DEBUG"
+			"HTML"
 		],
 		"section": [
 			"HTML"
@@ -179,5 +178,17 @@
 				"target": "css"
 			}
 		]
-	}
+	},
+	"cascade": [
+		{
+			"_target": {
+				"kind": "page",
+				"path": "/20??/**"
+			},
+			"outputs": [
+				"HTML",
+				"DEBUG"
+			]
+		}
+	]
 }
