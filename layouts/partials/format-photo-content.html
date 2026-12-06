@@ -1,13 +1,13 @@
 {{/* Define the content variable */}}
 {{ $content := .content }}
 
-{{/* Define the regex to find images and videos */}}
-{{ $regex := `<p>(<img[^>]*>|<video[^>]*>.*?<\/video>)+</p>|(<img[^>]*>)|<video[^>]*>.*?<\/video>` }}
+{{/* Define the regex to find images and videos. Consecutive image-only paragraphs match as one group, so they can become a single carousel */}}
+{{ $regex := `(?:<p>(?:<img[^>]*>|<video[^>]*>.*?<\/video>)+<\/p>\s*)+|(<img[^>]*>)|<video[^>]*>.*?<\/video>` }}
 
 {{/* Find all images and videos in the content */}}
 {{ $photos := findRE $regex $content }}
 
-{{/* If there is only one image or video */}}
+{{/* If there is only one image or video, or one group of them */}}
 {{ if eq (len $photos) 1 }}
     {{/* Get the first (and only) image or video */}}
     {{ $photo := index $photos 0 }}

@@ -1,4 +1,4 @@
-{{/* Pattern to match paragraphs that only have images */}}
-{{ $regex := `<p>(<img[^>]*>|<video[^>]*>.*?<\/video>)+</p>` }}
+{{/* Match runs of one or more consecutive paragraphs that contain only images or videos, so images that were written as separate paragraphs with nothing between them are grouped together */}}
+{{ $regex := `(?:<p>(?:<img[^>]*>|<video[^>]*>.*?<\/video>)+<\/p>\s*)+` }}
 {{ $imageOnlyParagraphs := findRE $regex . }}
 {{- return $imageOnlyParagraphs -}}
