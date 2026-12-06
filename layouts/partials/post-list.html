@@ -1,14 +1,31 @@
 {{ $context := .context }}
-{{ $paginator := $context.Paginate .list }}
+{{ $list := .list }}
 {{ $next := "" }}
 {{ $prev := "" }}
-{{ if $paginator.HasNext }}
-    {{ $next = $context.Paginator.Next.URL }}
+{{ $hasNext := false }}
+{{ $hasPrev := false }}
+{{ $items := slice }}
+{{ if .first_page_only }}
+    {{/* Hugo cannot paginate from a regular page, so show the first page and link to the second. Keep the size in step with pagination.pagerSize in config.json. */}}
+    {{ $size := 12 }}
+    {{ $items = first $size $list }}
+    {{ if gt (len $list) $size }}
+        {{ $hasNext = true }}
+        {{ $next = printf "%spage/2/" $context.RelPermalink }}
+    {{ end }}
+{{ else }}
+    {{ $paginator := $context.Paginate $list }}
+    {{ $items = $paginator.Pages }}
+    {{ $hasNext = $paginator.HasNext }}
+    {{ $hasPrev = $paginator.HasPrev }}
+    {{ if $hasNext }}
+        {{ $next = $context.Paginator.Next.URL }}
+    {{ end }}
+    {{ if $hasPrev }}
+        {{ $prev = $context.Paginator.Prev.URL }}
+    {{ end }}
 {{ end }}
-{{ if $paginator.HasPrev }}
-    {{ $prev = $context.Paginator.Prev.URL }}
-{{ end }}
-{{ range $index, $list_item := $paginator.Pages }}
+{{ range $index, $list_item := $items }}
     {{ partial "post-summary" (dict "context" $context "item" $list_item) }}
     {{ partial "divider" }}
 {{ end }}
@@ -18,7 +35,7 @@
         "icon_before" "chevron-left"
         "variant" "muted"
         "href" $prev
-        "disabled" (not $paginator.HasPrev)
+        "disabled" (not $hasPrev)
         "class" "w-28 justify-center inline-flex"
     ) }}
     {{ partial "button" (dict
@@ -26,7 +43,7 @@
         "icon_after" "chevron-right"
         "variant" "muted"
         "href" $next
-        "disabled" (not $paginator.HasNext)
+        "disabled" (not $hasNext)
         "class" "w-28 justify-center inline-flex"
     ) }}
 </div>

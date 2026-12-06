@@ -1,3 +1,9 @@
 {{ define "main" }}
-    {{ partial "post-single" . }}
+    {{ $replies := site.GetPage "/replies" }}
+    {{ if and $replies (eq .RelPermalink "/replies/") (ne .Kind "section") }}
+        {{/* micro.blog also creates a replies.md page with url /replies/, which can take the place of the first page of the replies section. Render the same listing from the page so /replies/ always shows replies. */}}
+        {{ partial "post-type-listing" (dict "context" $replies "first_page_only" true "list" (where $replies.Pages.ByDate.Reverse "Type" "reply")) }}
+    {{ else }}
+        {{ partial "post-single" . }}
+    {{ end }}
 {{ end }}

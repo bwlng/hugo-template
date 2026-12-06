@@ -53,7 +53,7 @@
             </div>
         </div>
         <div class="space-y-12">
-            {{ partial "post-list" (dict "context" $context "list" $list) }}
+            {{ partial "post-list" (dict "context" $context "list" $list "first_page_only" .first_page_only) }}
         </div>
     </div>
 </div>
