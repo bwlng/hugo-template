@@ -18,7 +18,7 @@
       <div class="mt-4">
         {{ partial "eyebrow" (dict "text" "Follow updates" ) }}
         <ul class="flex flex-wrap text-sm sm:text-base mt-1 gap-2">
-          {{ range .Site.Data.social }}
+          {{ range hugo.Data.social }}
           <li>
             <a href="{{ .link }}" class="flex text-gray-400 transition-colors duration-300 hover:text-purple-400 border w-full p-2 rounded hover:bg-purple-100 hover:border-purple-200 items-center">
               {{- partial "icon" (dict "icon" .icon "class" "inline-flex w-[1em] h-[1em] mr-0.5 self-center") -}}

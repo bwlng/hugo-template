@@ -8,7 +8,7 @@
 {{ with .Site.GetPage "/about" -}}
     {{- $site_description = (partial "get-content-summary" .) | plainify -}}
 {{- end -}}
-{{- $author := .Site.Author.name -}}
+{{- $author := .Site.Params.author.name -}}
 {{- $page_title := .Title -}}
 {{- $page_description := (partial "get-content-summary" .) | plainify }}
 {{- $meta_title := .Site.Title -}}

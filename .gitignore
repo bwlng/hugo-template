@@ -1,7 +1,6 @@
 .DS_Store
 content/*
 !content/.gitkeep
-!content/404.md
 !content/about.md
 !content/contact.md
 !content/places.md
@@ -10,4 +9,4 @@ content/*
 !content/notes
 !content/projects
 node_modules
-resources
+resources.hugo_build.lock

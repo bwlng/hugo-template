@@ -1,10 +1,5 @@
 {
 	"title": "[TITLE]",
-	"author": {
-		"name": "[FULL_NAME]",
-		"avatar": "https://micro.blog/[USERNAME]/avatar.jpg",
-		"username": "[USERNAME]"
-	},
 	"baseURL": "[SCHEME]://[HOSTNAME]/",
 	"mediaTypes": {
 		"application/json": {
@@ -87,7 +82,7 @@
 			"RSS",
 			"JSON"
 		],
-		"taxonomyTerm": [
+		"term": [
 			"HTML",
 			"RSS",
 			"JSON"
@@ -98,9 +93,6 @@
 	},
 	"rssLimit": 25,
 	"uglyURLs": false,
-	"blackfriday": {
-		"fractions": false
-	},
 	"markup": {
 		"goldmark": {
 			"renderer": {
@@ -110,7 +102,6 @@
 	},
 	"enableRobotsTXT": true,
 	"languageCode": "[LANGUAGE]",
-	"paginate": 12,
 	"params": {
 		"description": "Follow <a href=\"https://micro.blog/[USERNAME]\">@[USERNAME] on Micro.blog</a>.",
 		"form_action_url": "https://example.com",
@@ -130,6 +121,14 @@
 		"theme_seconds": "0",
 		"plugins_css": [],
 		"plugins_js": [],
-		"plugins_html": []
+		"plugins_html": [],
+		"author": {
+			"name": "[FULL_NAME]",
+			"avatar": "https://micro.blog/[USERNAME]/avatar.jpg",
+			"username": "[USERNAME]"
+		}
+	},
+	"pagination": {
+		"pagerSize": 12
 	}
 }
