@@ -17,7 +17,7 @@ docker run --rm -it   -v $(pwd):/src   -p 1313:1313   hugomods/hugo:exts-0.158.0
 Compile Tailwind styles as files are changed:
 
 ```bash
-node npx tailwindcss -i ./src/css/styles.css -o ./static/css/styles.css --watch
+node npx tailwindcss -i ./assets/css/styles.css -o ./static/css/styles.css --watch
 ```
 
 ## Build for production
@@ -25,5 +25,5 @@ node npx tailwindcss -i ./src/css/styles.css -o ./static/css/styles.css --watch
 Compile CSS:
 
 ```bash
-node npx tailwindcss  -i ./src/css/styles.css  -o ./static/css/styles.css --minify
+node npx tailwindcss  -i ./assets/css/styles.css  -o ./static/css/styles.css --minify
 ```

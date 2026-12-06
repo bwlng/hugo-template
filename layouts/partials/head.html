@@ -33,7 +33,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link rel="stylesheet" href="https://cloud.typography.com/655458/7656792/css/fonts.css">
-<link href="{{ "css/styles.css" | relURL }}?{{ $versioning_string }}" rel="stylesheet">
+{{- if hugo.IsServer -}}
+  {{/* Local dev: Hugo compiles Tailwind via PostCSS and live-reloads. Needs Node + npm install. */}}
+  {{- $css := resources.Get "css/styles.css" | css.PostCSS | resources.Copy "css/styles.dev.css" -}}
+  <link href="{{ $css.RelPermalink }}" rel="stylesheet">
+{{- else -}}
+  {{/* Production (micro.blog): use the committed build from `npm run build` */}}
+  <link href="{{ "css/styles.css" | relURL }}?{{ $versioning_string }}" rel="stylesheet">
+{{- end }}
 {{/* IndieWeb */}}
 <link rel="authorization_endpoint" href="https://micro.blog/indieauth/auth">
 <link rel="token_endpoint" href="https://micro.blog/indieauth/token">

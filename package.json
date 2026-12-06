@@ -4,8 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "build": "NODE_ENV=production postcss ./src/css/styles.css -o ./static/css/styles.css",
-    "dev": "postcss ./src/css/styles.css -o ./static/css/styles.css --poll --watch"
+    "build": "NODE_ENV=production postcss ./assets/css/styles.css -o ./static/css/styles.css",
+    "dev": "postcss ./assets/css/styles.css -o ./static/css/styles.css --poll --watch"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.14",

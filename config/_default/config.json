@@ -93,6 +93,12 @@
 	},
 	"rssLimit": 25,
 	"uglyURLs": false,
+	"build": {
+		"cacheBusters": [
+			{ "source": "(postcss|tailwind)\\.config\\.cjs", "target": "css" },
+			{ "source": "(layouts|content)/.*", "target": "css" }
+		]
+	},
 	"markup": {
 		"goldmark": {
 			"renderer": {
